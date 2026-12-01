@@ -7,6 +7,121 @@
     <title>Document</title>
   </head>
   <body>
+    <main>
+      <header class="page-header">
+        <h1>Музей магических артефактов</h1>
+      </header>
+
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">Новый экспонат</h2>
+        <form id="artifact-form">
+          <div class="fields">
+            <label
+              >Тип экспоната
+              <select name="type" required>
+                <option value="">Выберите тип</option>
+                <option value="wand">Волшебная палочка</option>
+                <option value="portal">Портал</option>
+              </select>
+            </label>
+            <label
+              >Название
+              <input
+                name="name"
+                type="text"
+                placeholder="Например, Искра"
+                pattern=".*\S.*"
+                required />
+            </label>
+            <label
+              >Магическая сила (1–100)
+              <input name="power" type="number" min="1" max="100" required />
+            </label>
+            <label
+              >Состояние
+              <select name="active" required>
+                <option value="">Выберите состояние</option>
+                <option value="true">Активен</option>
+                <option value="false">Неактивен</option>
+              </select>
+            </label>
+            <label
+              >Дата поступления
+              <input name="receivedAt" type="date" required />
+            </label>
+          </div>
+
+          <fieldset id="wand-fields" class="fields extra" disabled hidden>
+            <legend>Характеристики палочки</legend>
+            <label
+              >Сердцевина
+              <input
+                name="core"
+                type="text"
+                placeholder="Например, перо феникса"
+                pattern=".*\S.*"
+                required />
+            </label>
+            <label
+              >Длина (см)
+              <input
+                name="lengthCm"
+                type="number"
+                min="0.1"
+                step="0.1"
+                required />
+            </label>
+          </fieldset>
+
+          <fieldset id="portal-fields" class="fields extra" disabled hidden>
+            <legend>Характеристики портала</legend>
+            <label
+              >Пункт назначения
+              <input
+                name="destination"
+                type="text"
+                placeholder="Например, Лунная долина"
+                pattern=".*\S.*"
+                required />
+            </label>
+            <label
+              >Дальность (км)
+              <input name="rangeKm" type="number" min="1" required />
+            </label>
+          </fieldset>
+
+          <button type="submit">Сохранить</button>
+        </form>
+        <p id="status" role="status"></p>
+      </section>
+
+      <section aria-labelledby="table-title">
+        <h2 id="table-title">Коллекция экспонатов</h2>
+        <div
+          class="table-scroll"
+          role="region"
+          aria-label="Таблица экспонатов"
+          tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Тип</th>
+                <th scope="col">Название</th>
+                <th scope="col">Сила</th>
+                <th scope="col">Состояние</th>
+                <th scope="col">Дата поступления</th>
+                <th scope="col">Сердцевина</th>
+                <th scope="col">Длина (см)</th>
+                <th scope="col">Пункт назначения</th>
+                <th scope="col">Дальность (км)</th>
+                <th scope="col">Действие</th>
+              </tr>
+            </thead>
+            <tbody id="artifacts"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
     <script src="script.js"></script>
   </body>
 </html>
